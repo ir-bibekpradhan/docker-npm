@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: docker-npm:local
+    container_name: docker-npm-app
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=development
+      - NODE_ENV=development
+    volumes:
+      - ./src:/app/src:ro
+    restart: "no"
